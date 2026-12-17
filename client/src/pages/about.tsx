@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Trophy, Camera, Music, Palette, Tv, Coffee, ChevronLeft, ChevronRight, Play, Guitar, Image as ImageIcon } from "lucide-react";
 
-const flyers = [
+export const flyers = [
   { src: "/assets/flyers/cranes-for-change.png", caption: "cranes for change" },
   { src: "/assets/flyers/staff-spotlight.png", caption: "staff spotlight" },
   { src: "/assets/flyers/womens-history-week.png", caption: "women's history week" },
@@ -11,7 +11,7 @@ const flyers = [
   { src: "/assets/flyers/color-a-smile.png", caption: "color a smile" },
 ];
 
-const photos = [
+export const photos = [
   { src: "/assets/photos/photo-01.jpg", caption: "", ratio: "1600 / 1066" },
   { src: "/assets/photos/photo-02.jpg", caption: "", ratio: "1600 / 1195" },
   { src: "/assets/photos/photo-03.jpg", caption: "", ratio: "1297 / 1600" },
@@ -159,22 +159,25 @@ const MediaCarousel = ({
   );
 };
 
-const About = () => {
-  const hobbies = [
-    { icon: Palette, name: "design" },
-    { icon: Guitar, name: "playing guitar" },
-    { icon: Camera, name: "making vlogs" },
-    { icon: Tv, name: "watching shows" },
-    { icon: Coffee, name: "exploring new cafes" },
-    { icon: Trophy, name: "playing tennis" },
-  ];
+export const hobbies = [
+  { icon: Palette, name: "design" },
+  { icon: Guitar, name: "playing guitar" },
+  { icon: Camera, name: "making vlogs" },
+  { icon: Tv, name: "watching shows" },
+  { icon: Coffee, name: "exploring new cafes" },
+  { icon: Trophy, name: "playing tennis" },
+];
 
-  const vlogs = [
-    { title: "year 2 recap", description: "at ucsc", videoId: "X8SsXw25Kig" },
-    { title: "3/22/2026", description: "santa cruz day trip", videoId: "B8po3Dg_SFw" },
-    { title: "2/26 – 3/01/2026", description: "friend birthday weekend", videoId: "9yHF7p1eyWM" },
-    { title: "4/18 – 4/23/2025", description: "hawaii", videoId: "yuyL1xrT4HI" },
-  ];
+export const vlogs = [
+  { title: "8/22-8/23", description: "", videoId: "FyGUYYECph8" },
+  { title: "7/21-8/04", description: "", videoId: "B38G6h6M_XY" },
+  { title: "year 2 recap", description: "at ucsc", videoId: "X8SsXw25Kig" },
+  { title: "3/22/2026", description: "santa cruz day trip", videoId: "B8po3Dg_SFw" },
+  { title: "2/26 – 3/01/2026", description: "friend birthday weekend", videoId: "9yHF7p1eyWM" },
+  { title: "4/18 – 4/23/2025", description: "hawaii", videoId: "yuyL1xrT4HI" },
+];
+
+const About = () => {
 
   const vlogRef = useRef<HTMLDivElement>(null);
   const [activeVlog, setActiveVlog] = useState(0);
@@ -348,13 +351,13 @@ const About = () => {
                           className="absolute inset-0 w-full h-full"
                           allow="autoplay; encrypted-media"
                           allowFullScreen
-                          title={vlog.description}
+                          title={vlog.description || vlog.title}
                         />
                       ) : (
                         <>
                           <img
                             src={`https://img.youtube.com/vi/${vlog.videoId}/hqdefault.jpg`}
-                            alt={vlog.description}
+                            alt={vlog.description || vlog.title}
                             className="w-full h-full object-cover"
                           />
                           <button

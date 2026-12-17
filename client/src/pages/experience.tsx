@@ -1,10 +1,10 @@
 import { GraduationCap, Code, Briefcase, Server, Brain, FlaskConical, Sparkles } from "lucide-react";
 
-const experiences = [
+export const experiences = [
   {
     title: "UCSD Computer Science B.S.",
     org: "University of California, San Diego",
-    date: "2026 — Expected 2028",
+    date: "2026 — Expected June 2028",
     description: "",
     icon: GraduationCap,
     tags: ["Computer Science"],
@@ -20,7 +20,7 @@ const experiences = [
   {
     title: "Software Engineering Intern",
     org: "Argos",
-    date: "March 2026 — Present",
+    date: "March 2026 — September 2026",
     description: "Built a daily AI evaluation pipeline with Temporal, Logfire, and LLM-based judges to automatically assess model responses and post quality reports to Slack. Built end-to-end custom-field management for legal matters with FastAPI endpoints and a React/TypeScript settings interface.",
     icon: Sparkles,
     tags: ["Temporal", "FastAPI", "React", "LLM"],
@@ -28,7 +28,7 @@ const experiences = [
   {
     title: "Frontend Web Developer",
     org: "Tech4Good Lab",
-    date: "March 2025 — Present",
+    date: "March 2025 — April 2026",
     description: "Built the onboarding flow for Compass Goals, a goal-setting app used by 300+ students. Developed features for Timely, a meeting-scheduler app, using Angular and Firebase.",
     icon: Code,
     tags: ["Angular", "Firebase", "TypeScript"],

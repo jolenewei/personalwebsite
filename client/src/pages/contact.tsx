@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Github, Linkedin, Send, ArrowUpRight } from "lucide-react";
+import { Mail, Github, Linkedin, Send, ArrowUpRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
@@ -42,7 +42,6 @@ const Contact = () => {
     { icon: Mail, label: "email", value: "jowei@ucsd.edu", href: "mailto:jowei@ucsd.edu" },
     { icon: Github, label: "github", value: "jolenewei", href: "https://github.com/jolenewei" },
     { icon: Linkedin, label: "linkedin", value: "jolene-wei", href: "https://www.linkedin.com/in/jolene-wei" },
-    { icon: MapPin, label: "location", value: "san jose, ca", href: null },
   ];
 
   return (

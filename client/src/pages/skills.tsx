@@ -1,28 +1,29 @@
 import { Code, Database, Layers, Cpu } from "lucide-react";
 
+export const skillCategories = [
+  {
+    icon: Code,
+    title: "languages",
+    skills: ["Python", "C++", "C", "Java", "JavaScript", "TypeScript", "SQL"],
+  },
+  {
+    icon: Database,
+    title: "frameworks & libraries",
+    skills: ["React", "Angular", "Node.js", "Express", "FastAPI", "MongoDB", "Firebase", "Chart.js"],
+  },
+  {
+    icon: Layers,
+    title: "tools",
+    skills: ["Git", "GitHub", "Docker", "Docker Compose", "PostgreSQL", "Vite", "Chrome Extension APIs", "Unix/Linux"],
+  },
+  {
+    icon: Cpu,
+    title: "ml / other",
+    skills: ["OpenAI API", "LLM-based Evaluation", "Temporal", "Logfire", "scikit-learn", "NumPy"],
+  },
+];
+
 const Skills = () => {
-  const skillCategories = [
-    {
-      icon: Code,
-      title: "languages",
-      skills: ["Python", "C++", "C", "Java", "JavaScript", "TypeScript", "SQL"],
-    },
-    {
-      icon: Database,
-      title: "frameworks & libraries",
-      skills: ["React", "Angular", "Node.js", "Express", "FastAPI", "MongoDB", "Firebase", "Chart.js"],
-    },
-    {
-      icon: Layers,
-      title: "tools",
-      skills: ["Git", "GitHub", "Docker", "Docker Compose", "PostgreSQL", "Vite", "Chrome Extension APIs", "Unix/Linux"],
-    },
-    {
-      icon: Cpu,
-      title: "ml / other",
-      skills: ["OpenAI API", "LLM-based Evaluation", "Temporal", "Logfire", "scikit-learn", "NumPy"],
-    },
-  ];
 
   return (
     <section id="skills" className="px-6 py-20 md:py-32 relative">

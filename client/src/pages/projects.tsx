@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ExternalLink, Github, ChevronLeft, ChevronRight, Play } from "lucide-react";
 
-const projects = [
+export const projects = [
   {
     title: "chameleon",
     description: "Chrome extension that rewrites emails in Gmail using OpenAI with customizable tone and one-click replacement.",

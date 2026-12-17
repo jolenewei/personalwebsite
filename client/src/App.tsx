@@ -1,3 +1,5 @@
+import Studio from "./pages/studio";
+import Preview from "./pages/preview";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -12,6 +14,9 @@ import Projects from "@/pages/projects";
 import Contact from "@/pages/contact";
 
 function App() {
+  const preview = window.location.pathname.match(/^\/v([123])\/?$/);
+  if (preview?.[1] === "3") return <Studio />;
+  if (preview) return <Preview version={Number(preview[1])} />;
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
