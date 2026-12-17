@@ -29,7 +29,7 @@ const snippets = [
 function BackgroundCode() {
   return <div className="code-cloud" aria-hidden="true">
     {snippets.map((line,i)=><code key={line} style={{
-      top: (4+i*6.25)+"%", left: ((i*37)%48)+"%", animationDelay: -i*1.3+"s"
+      top: (4+i*6.25)+"%", left: (i%2 ? 75+(i*7)%12 : 2+(i*7)%13)+"%", animationDelay: -i*1.3+"s"
     }}>{line}</code>)}
   </div>
 }
@@ -202,10 +202,18 @@ function Screen({page,open}:{page:Page;open:(p:Page)=>void}) {
   return <div className="sheet">
     <code><b>export default</b> <em>{page}</em> ()</code>
     <h1>{page}</h1>
-    {page==="experience" && experiences.map(({icon:Icon,...e})=><div className="entry" key={e.org}>
-      <code><Icon/> {e.date}</code><h2>{e.title}</h2><em>{e.org}</em>
-      <p>{e.description}</p><code>{e.tags.join(" · ")}</code>
-    </div>)}
+    {page==="experience" && <ol className="timeline">
+      {experiences.map(({icon:Icon,...e})=>
+        <li key={e.org}>
+          <span className="milestone"><Icon aria-hidden="true"/></span>
+          <code>{e.date}</code>
+          <h2>{e.title}</h2>
+          <em>{e.org}</em>
+          {e.description && <p>{e.description}</p>}
+          <code className="tools">{e.tags.join(" · ")}</code>
+        </li>
+      )}
+    </ol>}
     {page==="skills" && skillCategories.map(c=><div className="entry" key={c.title}>
       <code><c.icon/> {c.title}</code><ul className="skill-list">{c.skills.map(skill=><li key={skill}>{skill}</li>)}</ul>
     </div>)}
@@ -330,7 +338,6 @@ export default function Studio(){
         const Icon=sections[p];
         return <button key={p} aria-current={page===p?"page":undefined} onClick={()=>open(p)}><Icon/>{p}</button>
       })}
-      <a href="/v2">← archive</a>
     </aside>
     {menu && <button className="backdrop" aria-label="Close explorer" onClick={()=>setMenu(false)}/>}
     <nav aria-label="Open pages">
